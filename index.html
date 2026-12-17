@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070812">
+  <meta name="description" content="Yulduzlar aybdor — bir kecha, bir hikoya va unutilmas tuyg‘ular.">
+  <title>Yulduzlar aybdor</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/background.jpg" as="image">
+  <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__image"></div>
+    <div class="backdrop__veil"></div>
+    <div class="backdrop__glow backdrop__glow--one"></div>
+    <div class="backdrop__glow backdrop__glow--two"></div>
+    <canvas id="stars"></canvas>
+    <div class="backdrop__grain"></div>
+  </div>
+
+  <main class="stage">
+    <header class="hero">
+      <p class="hero__eyebrow">Siz uchun</p>
+      <h1 class="hero__title"><span>Yulduzlar</span> <em>aybdor</em></h1>
+      <p class="hero__note">Bir kecha. Bir hikoya. Unutilmas tuyg‘ular.</p>
+    </header>
+
+    <section class="cinema" aria-label="Yulduzlar aybdor videosi">
+      <figure class="player" id="player">
+        <span class="player__gem" aria-hidden="true">✦</span>
+        <div class="player__screen">
+          <video
+            id="film"
+            class="player__video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/poster.jpg"
+            width="640"
+            height="480"
+            aria-label="Yulduzlar aybdor videosi"
+          >
+            <source src="assets/yulduzlar-aybdor.mp4" type="video/mp4">
+            Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+          </video>
+          <button class="player__play" id="playBtn" type="button" aria-label="Videoni ijro etish">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="icon-play" d="M8 5.1v13.8L19.2 12 8 5.1Z"/>
+              <path class="icon-replay" d="M12 5V1.7L7.1 6.6 12 11.5V7.4a4.6 4.6 0 1 1-4.6 4.6H4.6A7.4 7.4 0 1 0 12 5Z"/>
+            </svg>
+          </button>
+        </div>
+      </figure>
+    </section>
+
+    <p class="foot">Yulduzlar ostida tomosha qiling</p>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
